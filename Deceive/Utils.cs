@@ -91,6 +91,7 @@ internal static class Utils
         riotCandidates.AddRange(Process.GetProcessesByName("LeagueClient"));
         riotCandidates.AddRange(Process.GetProcessesByName("LoR"));
         riotCandidates.AddRange(Process.GetProcessesByName("VALORANT-Win64-Shipping"));
+        riotCandidates.AddRange(Process.GetProcessesByName("TFTClient-Win64-Shipping"));
         riotCandidates.AddRange(Process.GetProcessesByName("RiotClientServices"));
         return riotCandidates;
     }
