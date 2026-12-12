@@ -147,6 +147,7 @@ internal class MainController : ApplicationContext
         ChatStatus = new ToolStripMenuItem("Online", null, async (_, _) =>
         {
             await UpdateStatusAsync(Status = "chat");
+            SaveStatus();
             Enabled = true;
             UpdateTray();
         })
@@ -155,6 +156,7 @@ internal class MainController : ApplicationContext
         OfflineStatus = new ToolStripMenuItem("Offline", null, async (_, _) =>
         {
             await UpdateStatusAsync(Status = "offline");
+            SaveStatus();
             Enabled = true;
             UpdateTray();
         })
@@ -163,6 +165,7 @@ internal class MainController : ApplicationContext
         MobileStatus = new ToolStripMenuItem("Mobile", null, async (_, _) =>
         {
             await UpdateStatusAsync(Status = "mobile");
+            SaveStatus();
             Enabled = true;
             UpdateTray();
         })
@@ -195,6 +198,7 @@ internal class MainController : ApplicationContext
         var startupLast = new ToolStripMenuItem("Remember Last", null, (_, _) =>
         {
             Persistence.SetStartupStatus("last");
+            SaveStatus();
             UpdateTray();
         })
         { Checked = currentStartup == "last" };
@@ -236,7 +240,6 @@ internal class MainController : ApplicationContext
                 return;
 
             Utils.KillProcesses();
-            SaveStatus();
             Application.Exit();
         });
 
