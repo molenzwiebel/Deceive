@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net.Security;
 using System.Text;
 using System.Text.Json;
@@ -140,7 +141,6 @@ internal class ProxiedConnection
     {
         try
         {
-            LastPresence = content;
             var wrappedContent = "<xml>" + content + "</xml>";
             var xml = XDocument.Load(new StringReader(wrappedContent));
 
@@ -148,6 +148,10 @@ internal class ProxiedConnection
                 return;
             if (xml.Root.HasElements is false)
                 return;
+
+            // Presences with a "to" only go to a lobby, resending one would not update the status that friends see.
+            if (xml.Root.Elements("presence").Any(presence => presence.Attribute("to") is null))
+                LastPresence = content;
 
             foreach (var presence in xml.Root.Elements())
             {
